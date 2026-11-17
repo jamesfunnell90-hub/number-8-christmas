@@ -6654,8 +6654,8 @@ async function unwrapSanta(){
 
 
 /* ---------- Santa Shortlist: photo, sealed votes and the Play tab ---------- */
-const SL_ADULTS=['Sue','Simon','Chloe','Andy','Eileen','Lana','Steve','Leanne','Colin','Annette','Oliver','Natalie','James','Danny','Lucy'];
-const SL_CANDS=SL_ADULTS.concat(['Arabella']);
+const SL_ADULTS=['Sue','Simon','Chloe','Andy','Eileen','Lana','Steve','Leanne','Colin','Annette','Oliver','Natalie','James','Arabella','Danny','Lucy'];
+const SL_CANDS=SL_ADULTS.slice();
 const SL_DQS=['ask for seconds','fall asleep on the sofa','still be up at midnight','have all their presents wrapped by 1 December','still be wrapping presents on Christmas Eve','take all the purple ones from the Quality Street tin','be on Father Christmas’s naughty list','give the most thoughtful present','cry at a Christmas film','get too competitive at a board game','sing the loudest when a Christmas song comes on','be the one fixing the tree lights','spot Father Christmas’s sleigh first','win Auntie Sue’s quiz'];
 /* Survey window. TEMPORARY test window: open now, closing at the end of 5 November. The real window is OPEN 1 Dec 2026 to CLOSE 21 Dec 2026 (midnight, so the last day is 20 Dec): new Date(2026,11,1) and new Date(2026,11,21). */
 const SL_DOPEN=new Date(2026,10,4),SL_DCLOSE=new Date(2026,10,6);
