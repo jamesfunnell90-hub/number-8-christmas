@@ -6798,8 +6798,8 @@ function plHub2(o){
       tile('puzzles',ic(PUZ_ICON),'Picture Puzzles','Pictures that add up to Christmas',pn?'<b>'+pn+'</b> of 36 solved':'Not started',pn?'Carry on':'Solve')+
       tile('qzopen',ic(QUIZ_ICON),'Christmas Quiz','Auntie Sue’s quiz. Get your practice in',o.quizOn?(qb?'Best round <b>'+qb.b+'/'+qb.bn+'</b>':'Not played yet'):'Opens soon','Practise',!o.quizOn)+
     '</div>'+
-    '<div class="pl-merow">'+slAv(me,'11cqw')+'<div style="flex:1;min-width:0"><div class="pl-ttl" style="font-size:4.6cqw">'+(o.has?'Your photo':'Add your photo')+'</div><div class="pl-note">'+(o.has?'How you appear in the games':'So you appear in the games')+'</div></div><button class="pl-btn" data-act="photo">'+(o.has?'Change':'Add')+'</button></div>'+
-    (o.has?'<div style="text-align:right;margin-top:1cqw"><button class="pl-btn ghost" data-act="rmphoto" style="display:inline-flex;width:auto;min-height:32px">Remove photo</button></div>':'')+
+    '<div class="pl-merow" id="plMe">'+slAv(me,'11cqw')+'<div style="flex:1;min-width:0"><div class="pl-ttl" style="font-size:4.6cqw">'+(o.has?'Your photo':'Add your photo')+'</div><div class="pl-note">'+(o.has?'How you appear in the games':'So you appear in the games')+'</div></div><button class="pl-btn'+(o.has?'':' solid')+'" data-act="photo">'+(o.has?'Change':'Add photo')+'</button></div>'+
+    (o.has?'<div style="text-align:right;margin-top:1cqw"><button class="pl-btn ghost" data-act="rmphoto" style="display:inline-flex;width:auto;min-height:32px'+(sl.rmAsk?';color:var(--berry)':'')+'">'+(sl.rmAsk?'Tap again to remove':'Remove photo')+'</button></div>':'')+
     '<div class="pl-hostlink"><button data-act="hostpin">Host tools</button></div>';
   }else{
     const ci=+(window.__plRally||0),qm=window.__plQuiz||'best';
@@ -6832,9 +6832,17 @@ function slRender(soft){
 }
 function slGo(s){sl.screen=s;slRender()}
 /* ---- photo: pick, crop, save ---- */
+/* one hidden picker kept in the page: iPhones can lose a picker that is not attached, so choosing a photo then did nothing */
+let slFile=null;
 function slPick(){
-  const f=document.createElement('input');f.type='file';f.accept='image/*';
-  f.onchange=()=>{const file=f.files&&f.files[0];if(file)slLoadImage(file)};f.click();
+  sl.rmAsk=false;
+  if(!slFile){
+    slFile=document.createElement('input');slFile.type='file';slFile.accept='image/*';slFile.tabIndex=-1;slFile.setAttribute('aria-hidden','true');
+    slFile.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0';
+    slFile.addEventListener('change',()=>{const file=slFile.files&&slFile.files[0];if(file)slLoadImage(file)});
+    document.body.appendChild(slFile);
+  }
+  slFile.value='';slFile.click();
 }
 function slLoadImage(file){
   const url=URL.createObjectURL(file),img=new Image();
@@ -6916,7 +6924,10 @@ document.addEventListener('click',e=>{
   else if(a==='hoadd'){sl.cropFor=t.dataset.n;sl.backHost=true;slPick()}
   else if(a==='horm'){if(window.__removePhoto){window.__removePhoto(t.dataset.n);if(window.__photos)delete window.__photos[t.dataset.n];slRender()}}
   else if(a==='savecrop'){const b=t;b.textContent='Saving…';slCropSave()}
-  else if(a==='rmphoto'){if(window.__removePhoto){window.__removePhoto(slMe());if(window.__photos)delete window.__photos[slMe()];slRender()}}
+  else if(a==='rmphoto'){
+    clearTimeout(sl.rmT);
+    if(!sl.rmAsk){sl.rmAsk=true;sl.rmT=setTimeout(()=>{sl.rmAsk=false;slRender(true)},4000);slRender(true);return}
+    sl.rmAsk=false;if(window.__removePhoto){window.__removePhoto(slMe());if(window.__photos)delete window.__photos[slMe()];slRender(true)}}
   else if(a==='rally'){location.href='rally.html?me='+encodeURIComponent(slMe())}
   else if(a==='puzzles'){location.href='puzzles.html?me='+encodeURIComponent(slMe())}
   else if(a==='pltab'){window.__plTab=t.dataset.t;slRender()}
