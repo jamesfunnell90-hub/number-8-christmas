@@ -1,11 +1,11 @@
-/* Santa Shortlist TV: keeps the TV page, the game file and the fonts on the TV so the game still plays if the wifi drops. */
-const V = 'sl-tv-v1';
-const CORE = ['tv.html', 'game-core.js'];
+/* Santa Shortlist TV: keeps the TV page, the show, the game file and the fonts on the laptop so the game still plays if the wifi drops. */
+const V = 'sl-tv-v2';
+const CORE = ['tv.html', 'game-core.js', 'show/show.js', 'show/show.css', 'show/vo.js', 'show/howto.js', 'show/santa3d.js', 'show/files.json'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' }))).catch(() => {})).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sl-tv-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 function swr(req) {
   return caches.open(V).then(c => c.match(req).then(hit => {
@@ -13,8 +13,14 @@ function swr(req) {
     return hit || net;
   }));
 }
-function netFirst(req) {
-  return caches.open(V).then(c => fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }).catch(() => c.match(req)));
+/* newest copy if the internet answers promptly, otherwise the saved copy */
+function netFirst(req, wait) {
+  return caches.open(V).then(c => {
+    const key = req.url.split('?')[0], net = fetch(req).then(r => { if (r.status === 200) c.put(key, r.clone()); return r; });
+    const saved = () => c.match(key).then(hit => hit || net);
+    if (!wait) return net.catch(saved);
+    return Promise.race([net, new Promise(r => setTimeout(r, wait))]).then(r => r || saved()).catch(saved);
+  });
 }
 function cacheFirst(req) {
   return caches.open(V).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; })));
@@ -30,5 +36,5 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin) return;
   if (/game-meta\.json$/.test(u.pathname)) { e.respondWith(netFirst(r)); return; }
   if (/\/game-[^/]+\.json$/.test(u.pathname)) { e.respondWith(cacheFirst(r)); return; }
-  if (/tv\.html$|game-core\.js$/.test(u.pathname)) { e.respondWith(swr(r)); return; }
+  if (/\/show\/|tv\.html$|game-core\.js$/.test(u.pathname)) { if (r.headers.has('range')) return; e.respondWith(netFirst(r, 3000)); return; }
 });
