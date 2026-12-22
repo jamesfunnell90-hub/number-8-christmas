@@ -7280,6 +7280,7 @@ function hostInfo(){
   const m=HOST.build&&HOST.build.meta;return m?{rounds:m.summary.rounds,spares:m.summary.spares,ok:true,mode,noResults:hostSet(HOST.cfg,'fullResults')===false}:{rounds:0,spares:0,ok:false,mode};
 }
 function hostSend(cmd,arg){
+  if(cmd==='next'&&Date.now()-(window.__tvMoved||0)<900)return;   // the TV has just moved on by itself: this tap was meant for the screen before
   const info=hostInfo(),cur=window.__gstate||GC.init(info.mode);
   const nx=GC.step(cur,cmd,info,arg);if(nx===cur)return;
   window.__gstate=nx;slGo('host');
@@ -7448,7 +7449,7 @@ try{
   onSnapshot(doc(db,"host","config"),d=>{window.__hostCfg=d.exists()?d.data():null;ping()},()=>{});
   window.__saveVote=(name,data)=>setDoc(doc(db,"votes",name),data);
   window.__saveConfig=data=>setDoc(doc(db,"host","config"),data);
-  onSnapshot(doc(db,"game","state"),d=>{if(d.exists()){const v=d.data();if(!window.__gstate||(v.seq||0)>=(window.__gstate.seq||0))window.__gstate=v}ping()},()=>{});
+  onSnapshot(doc(db,"game","state"),d=>{if(d.exists()){const v=d.data();if(!window.__gstate||(v.seq||0)>=(window.__gstate.seq||0)){if(window.__gstate&&v.screen!==window.__gstate.screen)window.__tvMoved=Date.now();window.__gstate=v}}ping()},()=>{});
   onSnapshot(doc(db,"game","tv"),d=>{window.__tv=d.exists()?d.data():null;ping()},()=>{});
   onSnapshot(doc(db,"game","rehearsal"),d=>{window.__rehearsal=d.exists()?d.data():null;ping()},()=>{});
   window.__saveState=st=>setDoc(doc(db,"game","state"),Object.assign({},st,{hp:"2026",updated:Date.now()}));

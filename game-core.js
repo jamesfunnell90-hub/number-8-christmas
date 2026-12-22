@@ -51,6 +51,7 @@
       case 'results':if(sc==='champion')s.screen=info.noResults?'idle':'results';break;
       case 'crown':{const L=GC.left(s);if(sc==='out'&&(s.players||[]).length&&L.length===1){s.champion=L[0];s.screen='champion';s.fresh=[]}else return st;break}
       case 'reveal':if(sc==='countdown'){s.screen='reveal';s.revSeq++}else return st;break;
+      case 'faces':if(sc==='question')s.screen='faces';else return st;break;   // the TV sends this itself once Father Christmas has read the question
       case 'pause':s.paused=!s.paused;break;
       case 'mute':s.muted=!s.muted;break;
       case 'skip':
@@ -73,7 +74,7 @@
   /* plain-English label for the big button on the remote (describes the action, not what is coming) */
   GC.left=st=>(st.players||[]).filter(n=>!(st.out||[]).includes(n));
   GC.nextLabel=function(st){
-    const m={idle:'Start the game',title:'How to play',howto:st.ret?'Back to the game':'Practice flip',practice:st.flipped?'Start round 1':'Flip the coin',coin:'Back to the game',question:'Show the faces',faces:'Start the countdown',countdown:'Skip to the votes',regroup:'Start the next question',reveal:'Wrong guessers are out',out:GC.left(st).length===1&&(st.players||[]).length?'Skip to the winner':'Next round',everywrong:'Next round',flipround:'Flip again',champion:'Play again: everyone back in',results:'Finish',pick:'Finish'};
+    const m={idle:'Start the game',title:'How to play',howto:st.ret?'Back to the game':'Practice flip',practice:st.flipped?'Start round 1':'Flip the coin',coin:'Back to the game',question:'Skip to the faces',faces:'Start the countdown',countdown:'Skip to the votes',regroup:'Start the next question',reveal:'Wrong guessers are out',out:GC.left(st).length===1&&(st.players||[]).length?'Skip to the winner':'Next round',everywrong:'Next round',flipround:'Flip again',champion:'Play again: everyone back in',results:'Finish',pick:'Finish'};
     return m[st.screen]||'Next';
   };
   GC.screenName=function(st){

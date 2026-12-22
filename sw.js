@@ -1,5 +1,5 @@
 /* Santa Shortlist TV: keeps the TV page, the show, the game file and the fonts on the laptop so the game still plays if the wifi drops. */
-const V = 'sl-tv-v3';
+const V = 'sl-tv-v4';
 const CORE = ['tv.html', 'game-core.js', 'show/show.js', 'show/show.css', 'show/vo.js', 'show/howto.js', 'show/santa3d.js', 'show/files.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' }))).catch(() => {})).then(() => self.skipWaiting()));

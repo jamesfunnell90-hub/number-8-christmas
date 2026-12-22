@@ -43,13 +43,15 @@ const letters=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 const qVoice=it=>{const k='q_'+it.qid;if(SHOW.voice(k)&&letters(SHOW.voice(k).t).includes(letters(qText(it))))return k;return Object.keys(VO).find(v=>v.slice(0,2)==='q_'&&letters(VO[v].t).includes(letters(qText(it))))||'q0'};
 
 /* ---------- which scene the TV should be showing. "key" changes only when a new scene should start ---------- */
+/* the lines that go with this question: how he opens the round, then the question again over the two faces, then the verdict */
+const lines=it=>{const q=qVoice(it),n=q.slice(2),V=k=>SHOW.voice(k)?k:'';return {qkey:q,fkey:q==='q0'?'':V('f_'+n),mkey:q==='q0'?V('ml_0'):V('ml_'+n)||V('ml_0'),rkey:S.sd?V('rn_sd'):V((S.swap||{})[S.n]!=null?'rn_skip':'rn_'+S.n)}};
 let playing='',lastScreen='',lastRev=-1,lastOut='';
 function render(){
   const sc=S.screen,it=curItem(),P=S.players||[],crossed=(S.crossed||[]).filter(n=>P.includes(n));
   document.body.classList.toggle('reh',S.mode==='rehearsal');SHOW.mute(!!S.muted);
   SHOW.set({players:P,photos:PHOTOS,initials:true,secs:seconds()});
   if(it&&['question','faces','countdown','reveal','everywrong'].includes(sc)){
-    SHOW.set({qid:it.qid+'|'+S.k+S.i,qkey:qVoice(it),q:qText(it),h:it.headsGuest,t:it.tailsGuest,hv:+it.headsVotes||0,tv:+it.tailsVotes||0,win:it.winningSide==='heads'?'h':'t',tie:!!it.tie,label:S.sd?'Sudden death':'Round '+S.n,crossed,fresh:[]});
+    SHOW.set({qid:it.qid+'|'+S.k+S.i,...lines(it),q:qText(it),h:it.headsGuest,t:it.tailsGuest,hv:+it.headsVotes||0,tv:+it.tailsVotes||0,win:it.winningSide==='heads'?'h':'t',tie:!!it.tie,label:S.sd?'Sudden death':'Round '+S.n,crossed,fresh:[]});
   }
   let key=sc,go=()=>SHOW.play(sc);
   if(sc==='idle')go=()=>SHOW.play('waiting');
@@ -80,6 +82,7 @@ function notices(same){
   e.classList.toggle('on',S.screen==='idle');if(S.screen==='idle')e.textContent=[S.mode==='rehearsal'?'Rehearsal':'',CFG&&CFG.locked?'Locked':'',!DATA&&!DEMO?'Waiting for the game file':'',cached&&showReady?'Offline ready':'',famOn?'Family photos on':'Family photos locked',DEMO?'Demo':online?'Connected':'Offline'].filter(Boolean).join(' · ');
 }
 SHOW.mount($('#tv'),null,what=>{
+  if(what==='question'&&S.screen==='question'&&!S.paused)command('faces');
   if(what==='countdown'&&S.screen==='countdown'&&!S.paused)command('reveal');
   if(what==='out'&&S.screen==='out'&&!S.paused)command('crown');
 });
