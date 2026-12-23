@@ -559,6 +559,39 @@ body{padding:0!important;overflow:hidden}
 #app .pg-head .s{font:italic 500 4.4cqw/1.2 var(--serif);color:var(--dim);margin-top:1cqw}
 #app .sa-small{font-size:3cqw}
 
+/* the menu page: the words are in menu.js, shared with the big screen (menu-screen.html). Drinks are in pale gold with no box, so the food leads */
+#app .mn{--foil:linear-gradient(178deg,#f8e6b4 8%,#e3bd68 42%,#b98a38 62%,#eccb80 92%);padding:0 0 9cqw;text-align:center;background:linear-gradient(180deg,#10291f,#173a2c 60%,#10291f)}
+#app .mn-top{position:relative;height:126cqw;overflow:hidden;border-bottom:1px solid var(--gold-deep)}
+#app .mn-top svg{position:absolute;inset:0;width:100%;height:100%}
+#app .mn-top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10291f 35%,rgba(16,41,31,0) 47%)}
+#app .mn-wm{position:absolute;z-index:1;left:0;right:0;top:8cqw;font-family:var(--serif);text-transform:uppercase}
+#app .mn-wm .a{font-size:5cqw;font-weight:600;line-height:1.1;letter-spacing:.3em;padding-left:.3em;color:var(--ink)}
+#app .mn-wm h2{font:700 10.4cqw/1.04 var(--serif);letter-spacing:.06em;padding-left:.06em;margin:1cqw 0 0}
+#app .mn-wm h2 span{display:block;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+#app .mn-wm .c{display:flex;align-items:center;justify-content:center;gap:3cqw;margin-top:2.6cqw;font:500 3.6cqw/1.2 var(--sans);letter-spacing:.34em;color:var(--ink)}
+#app .mn-wm .c i{width:15cqw;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+#app .mn-wm .c i:last-child{transform:scaleX(-1)}
+#app .mn-c{padding:10cqw 6cqw 0}
+#app .mn-c h3{font:700 8cqw/1.1 var(--serif);letter-spacing:.13em;padding-left:.13em;margin:0;text-transform:uppercase;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+#app .mn-r{display:block;width:46cqw;height:2.8cqw;margin:2cqw auto 0;fill:none;stroke:rgba(212,179,106,.6);stroke-width:.8}
+#app .mn-r .s{fill:var(--gold);stroke:none}
+#app .mn-i{margin-top:6cqw}
+#app .mn-i h4{font:500 4.3cqw/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink);margin:0;text-wrap:balance}
+#app .mn-i p,#app .mn-s{font:500 4.9cqw/1.25 var(--serif);color:#c3cfbf;margin:.8cqw 0 0;text-wrap:balance}
+#app .mn-i .mn-by,#app .mn-s{font-style:italic}
+#app .mn-i span{white-space:nowrap}
+#app .mn-s{margin-top:6cqw}
+#app .mn-s b{font-weight:600;color:var(--ink)}
+#app .mn-d{margin-top:6cqw}
+#app .mn-g{display:block;width:46cqw;height:5.52cqw;margin:0 auto 1.6cqw;fill:none;stroke:var(--gold);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+#app .mn-g .r{stroke:rgba(212,179,106,.6);stroke-width:.8}
+#app .mn-d h5{font:700 5.4cqw/1.1 var(--serif);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;color:#e4c98d;margin:3cqw 0 0}
+#app .mn-d ul{list-style:none;margin:0;padding:0}
+#app .mn-d h5+.mn-l ul{margin-top:3.6cqw}
+#app .mn-d li{font:600 5.1cqw/1.42 var(--serif);color:#e4c98d}
+#app .mn-d small{display:block;font:italic 500 4.8cqw/1.25 var(--serif);color:#c3cfbf}
+#app .mn-end{margin-top:11cqw;font:500 3cqw/1.2 var(--sans);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--gold)}
+
 /* the lit house: windows and tree lights, shared by the PIN screen and the home page */
 .hlights{position:absolute;inset:0;pointer-events:none}
 .hlights i{position:absolute;display:block;opacity:0}
@@ -6259,7 +6292,7 @@ body{padding:0!important;overflow:hidden}
         <ul class="tl" id="tl"></ul>
         <div class="note">Times are a guide. Nobody needs to watch the clock.</div>
       </div>
-    </div></section><section class="view soon" data-v="menu"><div class="pg-head"><div class="e">Menu</div><h2>Coming soon</h2><div class="s">Menu to be released nearer to Christmas Day</div></div></section><section class="view" data-v="table"><iframe id="tpFrame" title="Table plan" style="border:0;width:100%;height:100%;display:block;background:#0c1f17" allow="fullscreen"></iframe></section><section class="view sa" data-v="santa"><div class="sa-bg"></div><div id="saBody"></div></section><section class="view pl" data-v="play"><div class="pl-pg" id="plBody"></div></section></div><nav class="apptabs" id="apptabs">
+    </div></section><section class="view" data-v="menu"><div class="scroll mn"><div class="mn-top"><svg viewBox="254 209 316 396" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#hsArt"/></svg><div class="mn-wm"><div class="a">Funnell’s</div><h2><span>Christmas</span> <span>Spectacular</span></h2><div class="c"><i></i>Menu<i></i></div></div></div><div id="mnBody"></div><div class="mn-end">Christmas Day MMXXVI</div></div></section><section class="view" data-v="table"><iframe id="tpFrame" title="Table plan" style="border:0;width:100%;height:100%;display:block;background:#0c1f17" allow="fullscreen"></iframe></section><section class="view sa" data-v="santa"><div class="sa-bg"></div><div id="saBody"></div></section><section class="view pl" data-v="play"><div class="pl-pg" id="plBody"></div></section></div><nav class="apptabs" id="apptabs">
   <button class="on" data-v="welcome"><svg viewBox="0 0 24 24"><path d="M.8 9.6h15.4M2 9.6V19.5h13V9.6M12.6 5.4v4.2h1.8V6.2"/><rect x="3" y="12.2" width="2.4" height="2.6"/><rect x="11.6" y="12.2" width="2.4" height="2.6"/><rect x="7.2" y="13.6" width="2.6" height="5.9" style="fill:#c4523f;stroke:none"/><path d="M.6 19.5h22.8"/><path d="M20.4 6.4l-2.3 3.9M20.4 6.4l2.3 3.9h-4.6M20.4 9.4l-3 4.8h6zM20.4 12.8l-3.6 6.7h7.2z"/><circle class="star" cx="20.4" cy="5.2" r=".9" style="fill:#e0b95c;stroke:none"/></svg>Home</button>
   <button data-v="menu"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path class="ln" pathLength="1" d="M8.5 7h7"/><path class="ln" pathLength="1" d="M8.5 11h7"/><path class="ln" pathLength="1" d="M8.5 14.5h5"/><path class="ln" pathLength="1" d="M8.5 18h6"/></svg>Menu</button>
   <button data-v="table"><svg viewBox="0 0 24 24"><rect x="4.5" y="9.6" width="15" height="4.8" rx="1"/><rect x="1.6" y="10.4" width="2" height="3.2" rx=".8"/><rect x="20.4" y="10.4" width="2" height="3.2" rx=".8"/><g class="tp tp1"><g class="bob"><circle cx="8.4" cy="4.2" r="1.6"/><path d="M5.9 8.6c0-2.2 1.1-3 2.5-3s2.5.8 2.5 3"/></g></g><g class="tp tp2"><g class="bob"><circle cx="15.6" cy="4.2" r="1.6"/><path d="M13.1 8.6c0-2.2 1.1-3 2.5-3s2.5.8 2.5 3"/></g></g><g class="tp tp3"><g class="bob"><circle cx="8.4" cy="19.8" r="1.6"/><path d="M5.9 15.4c0 2.2 1.1 3 2.5 3s2.5-.8 2.5-3"/></g></g><g class="tp tp4"><g class="bob"><circle cx="15.6" cy="19.8" r="1.6"/><path d="M13.1 15.4c0 2.2 1.1 3 2.5 3s2.5-.8 2.5-3"/></g></g></svg>Table</button>
@@ -6270,6 +6303,7 @@ body{padding:0!important;overflow:hidden}
 </div>
 </div>
 
+<script src="menu.js"></script>
 <script>
 const PINS={"6731":"Sue","5607":"Simon","0942":"Chloe","8006":"Andy","1146":"Eileen","5700":"Lana","8410":"Steve","5696":"Leanne","4650":"Colin","5984":"Annette","4552":"Oliver","1833":"Natalie","7252":"James","2230":"Arabella","3061":"Danny","8720":"Lucy"};
 const scr=document.getElementById('scr'),scene=document.getElementById('scene'),dotsEl=document.getElementById('dots'),
@@ -7386,6 +7420,9 @@ function countUp(){
   const t0=performance.now()+1300;n.textContent='0';
   (function step(now){const u=Math.max(0,Math.min(1,(now-t0)/1300)),e=1-Math.pow(1-u,3);n.textContent=Math.round(t*e);if(u<1)requestAnimationFrame(step)})(performance.now());
 }
+
+/* ---------- the menu page */
+if(window.MENU)document.getElementById('mnBody').innerHTML=MENU.map(menuCourse).join('');
 
 /* ---------- tabs and entering the app */
 document.querySelectorAll('#apptabs button').forEach(b=>b.addEventListener('click',()=>{
