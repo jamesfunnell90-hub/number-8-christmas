@@ -559,6 +559,16 @@ body{padding:0!important;overflow:hidden}
 #app .pg-head .s{font:italic 500 4.4cqw/1.2 var(--serif);color:var(--dim);margin-top:1cqw}
 #app .sa-small{font-size:3cqw}
 
+/* home page banner that opens the menu */
+#app .mnban{display:flex;align-items:center;gap:3cqw;width:calc(100% - 8.2cqw);margin:4cqw 4.1cqw 0;padding:3.4cqw 4cqw;border:1px solid var(--gold);border-radius:14px;background:linear-gradient(135deg,#23614a,#0f3227);color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app .mnban:active{background:linear-gradient(135deg,#1b4d3b,#0b261d)}
+#app .mnban i{flex:none;display:flex}
+#app .mnban span{flex:1;min-width:0}
+#app .mnban b{display:block;font:700 6cqw/1.1 var(--serif);color:#efcf86}
+#app .mnban small{display:block;margin-top:.8cqw;font:400 3.5cqw/1.3 var(--sans);color:#d6dfd0}
+#app .mnban svg{flex:none;width:6cqw;height:6cqw;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#app .mnban i svg{width:8.500cqw;height:8.500cqw}
+
 /* the menu page: the words are in menu.js, shared with the big screen (menu-screen.html). Drinks are in pale gold with no box, so the food leads */
 #app .mn{--foil:linear-gradient(178deg,#f8e6b4 8%,#e3bd68 42%,#b98a38 62%,#eccb80 92%);padding:0 0 9cqw;text-align:center;background:linear-gradient(180deg,#10291f,#173a2c 60%,#10291f)}
 #app .mn-top{position:relative;height:126cqw;overflow:hidden;border-bottom:1px solid var(--gold-deep)}
@@ -6274,6 +6284,7 @@ body{padding:0!important;overflow:hidden}
         <div class="over"><div class="cols"><div><small>Presents delivered</small><div class="big" id="sc">0</div><small>Your best</small><div class="mid" id="bs">0</div><div class="nb" id="nb">New best</div></div><div><small>Top flyers</small><ol id="lb"></ol></div></div><div class="acts"><button class="solid" id="retry" type="button">Retry</button><button id="exit" type="button">Exit</button></div></div>
       </div>
 
+      <button class="mnban" id="mnban" type="button"><i aria-hidden="true"></i><span><b>Menu now available</b><small>Tap to see what’s being served</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="sec"><h2>At a glance</h2>
         <div class="glance2">
           <div class="card2 itin">
@@ -7420,6 +7431,9 @@ function countUp(){
   const t0=performance.now()+1300;n.textContent='0';
   (function step(now){const u=Math.max(0,Math.min(1,(now-t0)/1300)),e=1-Math.pow(1-u,3);n.textContent=Math.round(t*e);if(u<1)requestAnimationFrame(step)})(performance.now());
 }
+
+/* ---------- home page banner: borrows the Menu tab's icon and opens that tab */
+{const b=document.getElementById('mnban'),t=document.querySelector('#apptabs [data-v="menu"]');b.querySelector('i').append(t.querySelector('svg').cloneNode(true));b.addEventListener('click',()=>t.click())}
 
 /* ---------- the menu page */
 if(window.MENU)document.getElementById('mnBody').innerHTML=MENU.map(menuCourse).join('');
