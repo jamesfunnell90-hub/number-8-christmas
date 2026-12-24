@@ -33,8 +33,8 @@ try{const s=JSON.parse(localStorage.getItem(DEMO?'tv_demo':'tv_state')||'null');
 
 /* ---------- small helpers ---------- */
 const setting=(k,d)=>{const c=CFG&&CFG.settings&&CFG.settings[k];if(c!=null)return c;const g=DATA&&DATA.settings&&DATA.settings[k];return g!=null?g:d};
-/* the old default of 3 seconds now means the new default, 10. Any other number set on the phone is used as it is */
-const seconds=()=>{const n=Math.round(+setting('countdown',10));return !n||n===3?10:Math.max(1,Math.min(120,n))};
+/* 3 seconds is the default. A saved 10 is the previous default, so it also means 3. Any other number set on the phone is used as it is */
+const seconds=()=>{const n=Math.round(+setting('countdown',3));return !n||n===10?3:Math.max(1,Math.min(120,n))};
 const info=()=>({rounds:DATA?DATA.rounds.length:0,spares:DATA?DATA.spares.length:0,noResults:setting('fullResults',true)===false});
 const curItem=()=>DATA?GC.item(S,DATA):null;
 const qText=it=>it?(DATA.questions[it.qid]||it.qid):'';
