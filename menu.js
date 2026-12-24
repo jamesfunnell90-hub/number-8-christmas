@@ -11,7 +11,7 @@ window.MENU = [
   { k: 'start', t: 'To Start', items: [
       { d: 'Christmas Crackers', by: 'Lana and Steve', crackers: 1 },
       { d: 'Terrine of Salmon', n: ['Our own hot-smoked salmon with <span>cold-smoked</span> salmon, brown crab and leek', 'Pickled cucumber, lemon, sourdough flatbread and crisp toast'] } ],
-    drinks: { items: ['Rod Easthope Reserve Sauvignon Blanc 2025'] } },
+    drinks: { items: ['Villebois Sauvignon Blanc Distinction'] } },
   { k: 'main', t: 'The Main Event', items: [
       { d: 'Bronze Turkey Breast', n: ['Turned slowly on the spit over applewood smoke'] },
       { d: 'Turkey Ballotine', n: ['Thigh rolled around pork, chestnut and sage, wrapped in our <span>home-cured</span> bacon'] },
@@ -22,7 +22,7 @@ window.MENU = [
       { d: 'Braised Red Cabbage', n: ['Cooked long and slow in port, orange and star anise'] },
       { d: 'Cauliflower and Kale Gratin', n: ['Baked until bubbling beneath a crisp cheese crust'] } ],
     served: 'turkey gravy, and cranberry sauce presented by Sue and Simon',
-    drinks: { lists: [['Grande Arche, Saint-Émilion Grand Cru 2020', 'Montepulciano d’Abruzzo'], ['Dominic Hentall Saint-Véran 2020', 'Bass on Tap']] } },
+    drinks: { lists: [['Grande Arche, Saint-Émilion Grand Cru 2020', 'Montepulciano d’Abruzzo'], ['Kruger Old Vines Chenin Blanc 2025', 'Bass on Tap']] } },
   { k: 'finish', t: 'To Finish', items: [
       { d: 'Homemade Baked Alaska', n: ['Our own clementine sorbet, <span>vanilla ice cream</span> and Christmas spice ice cream', 'Set on gingerbread beneath a cloud of torched meringue'] },
       { d: 'Christmas Pudding', by: 'Andy' },
