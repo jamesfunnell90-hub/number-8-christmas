@@ -2,16 +2,16 @@
    d = dish, by = who is presenting it, n = the lines underneath, served = the closing line of a course.
    crackers = draw a little green and gold cracker either side of the dish name.
    drinks = the drinks, set quietly in gold so the food leads: t = its title, top = show it above the food. Add new beers to the middle list in Later On.
-   The names of the champagne and the wines are still to come from James. */
+   The names of the red and white wines are still to come from James. */
 window.MENU = [
   { k: 'canapes', t: 'Canapes',
-    drinks: { top: 1, items: [{ d: 'A Welcome Glass of Champagne', n: 'Poured ice cold as you arrive' }] },
+    drinks: { top: 1, items: [{ d: 'A Welcome Glass of Bollinger', n: 'Special Cuvée champagne, poured ice cold' }] },
     items: [
       { d: 'The Little Beefeater', n: ['Rare fillet of beef in a crisp Yorkshire pudding, with a kick of horseradish'] },
       { d: 'Nuts and Crisps', by: 'Chloe' } ] },
   { k: 'start', t: 'To Start', items: [
       { d: 'Christmas Crackers', by: 'Lana and Steve', crackers: 1 },
-      { d: 'Terrine of Salmon', n: ['Our own hot-smoked salmon with <span>cold-smoked</span> salmon, brown crab and leek', 'Pickled cucumber, lemon and bread'] } ] },
+      { d: 'Terrine of Salmon', n: ['Our own hot-smoked salmon with <span>cold-smoked</span> salmon, brown crab and leek', 'Pickled cucumber, lemon, sourdough flatbread and crisp toast'] } ] },
   { k: 'main', t: 'The Main Event', items: [
       { d: 'Bronze Turkey Breast', n: ['Turned slowly on the spit over applewood smoke'] },
       { d: 'Turkey Ballotine', n: ['Thigh rolled around pork, chestnut and sage, wrapped in our <span>home-cured</span> bacon'] },
