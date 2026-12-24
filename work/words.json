@@ -1,0 +1,456 @@
+{
+ "mo_b7": [
+  {
+   "word": "And",
+   "start": 0.0,
+   "end": 0.3,
+   "confidence": 0.97
+  },
+  {
+   "word": "most",
+   "start": 0.3,
+   "end": 0.48,
+   "confidence": 0.99
+  },
+  {
+   "word": "impressively,",
+   "start": 0.48,
+   "end": 1.26,
+   "confidence": 0.95
+  },
+  {
+   "word": "for",
+   "start": 1.26,
+   "end": 1.5,
+   "confidence": 0.99
+  },
+  {
+   "word": "the",
+   "start": 1.5,
+   "end": 1.68,
+   "confidence": 1.0
+  },
+  {
+   "word": "first",
+   "start": 1.68,
+   "end": 1.86,
+   "confidence": 0.65
+  },
+  {
+   "word": "time",
+   "start": 1.86,
+   "end": 2.22,
+   "confidence": 1.0
+  },
+  {
+   "word": "this",
+   "start": 2.22,
+   "end": 2.58,
+   "confidence": 1.0
+  },
+  {
+   "word": "millennium,",
+   "start": 2.58,
+   "end": 3.48,
+   "confidence": 0.93
+  },
+  {
+   "word": "Leanne",
+   "start": 3.48,
+   "end": 4.08,
+   "confidence": 0.7
+  },
+  {
+   "word": "and",
+   "start": 4.08,
+   "end": 4.26,
+   "confidence": 0.99
+  },
+  {
+   "word": "Ollie",
+   "start": 4.26,
+   "end": 4.56,
+   "confidence": 0.76
+  },
+  {
+   "word": "have",
+   "start": 4.56,
+   "end": 4.74,
+   "confidence": 1.0
+  },
+  {
+   "word": "spent",
+   "start": 4.74,
+   "end": 4.98,
+   "confidence": 1.0
+  },
+  {
+   "word": "the",
+   "start": 4.98,
+   "end": 5.16,
+   "confidence": 1.0
+  },
+  {
+   "word": "last",
+   "start": 5.16,
+   "end": 5.28,
+   "confidence": 1.0
+  },
+  {
+   "word": "12",
+   "start": 5.28,
+   "end": 5.76,
+   "confidence": 1.0
+  },
+  {
+   "word": "months",
+   "start": 5.76,
+   "end": 6.18,
+   "confidence": 1.0
+  },
+  {
+   "word": "in",
+   "start": 6.18,
+   "end": 6.66,
+   "confidence": 1.0
+  },
+  {
+   "word": "full",
+   "start": 6.66,
+   "end": 7.02,
+   "confidence": 1.0
+  },
+  {
+   "word": "time",
+   "start": 7.02,
+   "end": 7.74,
+   "confidence": 0.72
+  },
+  {
+   "word": "employment.",
+   "start": 7.74,
+   "end": 8.64,
+   "confidence": 0.96
+  }
+ ],
+ "mo_c3": [
+  {
+   "word": "And",
+   "start": 0.0,
+   "end": 0.24,
+   "confidence": 0.9
+  },
+  {
+   "word": "Rudolph",
+   "start": 0.24,
+   "end": 0.84,
+   "confidence": 0.87
+  },
+  {
+   "word": "loved",
+   "start": 0.84,
+   "end": 1.02,
+   "confidence": 1.0
+  },
+  {
+   "word": "his",
+   "start": 1.02,
+   "end": 1.26,
+   "confidence": 1.0
+  },
+  {
+   "word": "carrot,",
+   "start": 1.26,
+   "end": 1.8,
+   "confidence": 0.84
+  },
+  {
+   "word": "and",
+   "start": 1.8,
+   "end": 1.98,
+   "confidence": 0.94
+  },
+  {
+   "word": "all",
+   "start": 1.98,
+   "end": 2.16,
+   "confidence": 1.0
+  },
+  {
+   "word": "the",
+   "start": 2.16,
+   "end": 2.34,
+   "confidence": 1.0
+  },
+  {
+   "word": "reindeer",
+   "start": 2.34,
+   "end": 2.88,
+   "confidence": 0.97
+  },
+  {
+   "word": "loved",
+   "start": 2.88,
+   "end": 3.18,
+   "confidence": 1.0
+  },
+  {
+   "word": "the",
+   "start": 3.18,
+   "end": 3.42,
+   "confidence": 1.0
+  },
+  {
+   "word": "reindeer",
+   "start": 3.42,
+   "end": 4.08,
+   "confidence": 0.91
+  },
+  {
+   "word": "food,",
+   "start": 4.08,
+   "end": 4.62,
+   "confidence": 0.67
+  },
+  {
+   "word": "just",
+   "start": 4.62,
+   "end": 4.92,
+   "confidence": 0.81
+  },
+  {
+   "word": "what",
+   "start": 4.92,
+   "end": 5.16,
+   "confidence": 1.0
+  },
+  {
+   "word": "we",
+   "start": 5.16,
+   "end": 5.28,
+   "confidence": 1.0
+  },
+  {
+   "word": "needed",
+   "start": 5.28,
+   "end": 5.46,
+   "confidence": 1.0
+  },
+  {
+   "word": "on",
+   "start": 5.46,
+   "end": 5.82,
+   "confidence": 1.0
+  },
+  {
+   "word": "a",
+   "start": 5.82,
+   "end": 6.0,
+   "confidence": 1.0
+  },
+  {
+   "word": "long",
+   "start": 6.0,
+   "end": 6.18,
+   "confidence": 1.0
+  },
+  {
+   "word": "night",
+   "start": 6.18,
+   "end": 6.54,
+   "confidence": 1.0
+  },
+  {
+   "word": "of",
+   "start": 6.54,
+   "end": 6.84,
+   "confidence": 1.0
+  },
+  {
+   "word": "deliveries.",
+   "start": 6.84,
+   "end": 7.8,
+   "confidence": 0.91
+  }
+ ],
+ "mo_g2": [
+  {
+   "word": "Simon's",
+   "start": 0.12,
+   "end": 0.9,
+   "confidence": 0.71
+  },
+  {
+   "word": "still",
+   "start": 0.9,
+   "end": 1.08,
+   "confidence": 0.99
+  },
+  {
+   "word": "awake?",
+   "start": 1.08,
+   "end": 2.04,
+   "confidence": 0.9
+  }
+ ],
+ "mo_g3": [
+  {
+   "word": "It's",
+   "start": 0.0,
+   "end": 0.42,
+   "confidence": 1.0
+  },
+  {
+   "word": "a",
+   "start": 0.42,
+   "end": 0.54,
+   "confidence": 1.0
+  },
+  {
+   "word": "Christmas",
+   "start": 0.54,
+   "end": 0.78,
+   "confidence": 0.99
+  },
+  {
+   "word": "miracle.",
+   "start": 0.78,
+   "end": 1.92,
+   "confidence": 0.9
+  }
+ ],
+ "mo_g4": [
+  {
+   "word": "You",
+   "start": 0.0,
+   "end": 0.24,
+   "confidence": 0.99
+  },
+  {
+   "word": "can",
+   "start": 0.24,
+   "end": 0.42,
+   "confidence": 1.0
+  },
+  {
+   "word": "thank",
+   "start": 0.42,
+   "end": 0.6,
+   "confidence": 1.0
+  },
+  {
+   "word": "me",
+   "start": 0.6,
+   "end": 0.84,
+   "confidence": 1.0
+  },
+  {
+   "word": "later.",
+   "start": 0.84,
+   "end": 1.44,
+   "confidence": 0.96
+  }
+ ],
+ "mo_a4": [
+  {
+   "word": "No,",
+   "start": 0.0,
+   "end": 0.48,
+   "confidence": 0.99
+  },
+  {
+   "word": "not",
+   "start": 0.48,
+   "end": 0.66,
+   "confidence": 0.99
+  },
+  {
+   "word": "you,",
+   "start": 0.66,
+   "end": 1.08,
+   "confidence": 0.94
+  },
+  {
+   "word": "Simon.",
+   "start": 1.08,
+   "end": 1.74,
+   "confidence": 0.8
+  }
+ ],
+ "mo_f2": [
+  {
+   "word": "Let's",
+   "start": 0.06,
+   "end": 0.54,
+   "confidence": 1.0
+  },
+  {
+   "word": "hope",
+   "start": 0.54,
+   "end": 0.6,
+   "confidence": 1.0
+  },
+  {
+   "word": "the",
+   "start": 0.6,
+   "end": 0.78,
+   "confidence": 1.0
+  },
+  {
+   "word": "lump",
+   "start": 0.78,
+   "end": 1.02,
+   "confidence": 1.0
+  },
+  {
+   "word": "of",
+   "start": 1.02,
+   "end": 1.14,
+   "confidence": 1.0
+  },
+  {
+   "word": "coal",
+   "start": 1.14,
+   "end": 1.5,
+   "confidence": 1.0
+  },
+  {
+   "word": "is",
+   "start": 1.5,
+   "end": 1.74,
+   "confidence": 1.0
+  },
+  {
+   "word": "a",
+   "start": 1.74,
+   "end": 1.86,
+   "confidence": 1.0
+  },
+  {
+   "word": "lesson",
+   "start": 1.86,
+   "end": 2.16,
+   "confidence": 1.0
+  },
+  {
+   "word": "for",
+   "start": 2.16,
+   "end": 2.28,
+   "confidence": 1.0
+  },
+  {
+   "word": "2027.",
+   "start": 2.28,
+   "end": 3.24,
+   "confidence": 0.74
+  }
+ ],
+ "mo_f3": [
+  {
+   "word": "Oliver.",
+   "start": 0.0,
+   "end": 0.9,
+   "confidence": 0.87
+  }
+ ]
+}
