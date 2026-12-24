@@ -22,7 +22,7 @@ window.MENU = [
       { d: 'Braised Red Cabbage', n: ['Cooked long and slow in port, orange and star anise'] },
       { d: 'Cauliflower and Kale Gratin', n: ['Baked until bubbling beneath a crisp cheese crust'] } ],
     served: 'turkey gravy, and cranberry sauce presented by Sue and Simon',
-    drinks: { lists: [['Grande Arche, Saint-Émilion Grand Cru 2020', 'Montepulciano d’Abruzzo'], ['Kruger Old Vines Chenin Blanc 2025', 'Bass on Tap']] } },
+    drinks: { lists: [['Grande Arche, Saint-Émilion Grand Cru 2020', 'Montepulciano d’Abruzzo'], ['Kruger Old Vines Chenin Blanc 2025', 'Bass on Tap', 'Carling 4 Kids']] } },
   { k: 'finish', t: 'To Finish', items: [
       { d: 'Homemade Baked Alaska', n: ['Our own clementine sorbet, <span>vanilla ice cream</span> and Christmas spice ice cream', 'Set on gingerbread beneath a cloud of torched meringue'] },
       { d: 'Christmas Pudding', by: 'Andy' },
