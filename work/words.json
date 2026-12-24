@@ -1,0 +1,54 @@
+{
+ "mo_a4": [
+  {
+   "word": "No,",
+   "start": 0.0,
+   "end": 0.42,
+   "confidence": 0.99
+  },
+  {
+   "word": "not",
+   "start": 0.42,
+   "end": 0.66,
+   "confidence": 0.99
+  },
+  {
+   "word": "you,",
+   "start": 0.66,
+   "end": 1.08,
+   "confidence": 0.94
+  },
+  {
+   "word": "Colin.",
+   "start": 1.08,
+   "end": 1.74,
+   "confidence": 0.9
+  }
+ ],
+ "alt_mo_a4": [
+  {
+   "word": "No,",
+   "start": 0.0,
+   "end": 0.48,
+   "confidence": 0.92
+  },
+  {
+   "word": "not",
+   "start": 0.48,
+   "end": 0.66,
+   "confidence": 0.99
+  },
+  {
+   "word": "you,",
+   "start": 0.66,
+   "end": 1.08,
+   "confidence": 0.95
+  },
+  {
+   "word": "Colin.",
+   "start": 1.08,
+   "end": 1.68,
+   "confidence": 0.85
+  }
+ ]
+}
