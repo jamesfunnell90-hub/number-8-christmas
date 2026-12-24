@@ -1,8 +1,7 @@
 /* The Christmas Day menu. This is the only place the words live: the app's Menu tab and menu-screen.html (the big screen) both read it.
    d = dish, by = who is presenting it, n = the lines underneath, served = the closing line of a course.
    crackers = draw a little green and gold cracker either side of the dish name.
-   drinks = the drinks, set quietly in gold so the food leads: t = its title, top = show it above the food. Add new beers to the middle list in Later On.
-   The name of the white wine is still to come from James. */
+   drinks = the drinks, set quietly in gold so the food leads: t = its title, top = show it above the food. Add new beers to the middle list in Later On. */
 window.MENU = [
   { k: 'canapes', t: 'Canapes',
     drinks: { top: 1, items: [{ d: 'A Welcome Glass of Bollinger', n: 'Special Cuvée champagne, poured ice cold' }] },
@@ -11,7 +10,8 @@ window.MENU = [
       { d: 'Nuts and Crisps', by: 'Chloe' } ] },
   { k: 'start', t: 'To Start', items: [
       { d: 'Christmas Crackers', by: 'Lana and Steve', crackers: 1 },
-      { d: 'Terrine of Salmon', n: ['Our own hot-smoked salmon with <span>cold-smoked</span> salmon, brown crab and leek', 'Pickled cucumber, lemon, sourdough flatbread and crisp toast'] } ] },
+      { d: 'Terrine of Salmon', n: ['Our own hot-smoked salmon with <span>cold-smoked</span> salmon, brown crab and leek', 'Pickled cucumber, lemon, sourdough flatbread and crisp toast'] } ],
+    drinks: { items: ['Rod Easthope Reserve Sauvignon Blanc 2025'] } },
   { k: 'main', t: 'The Main Event', items: [
       { d: 'Bronze Turkey Breast', n: ['Turned slowly on the spit over applewood smoke'] },
       { d: 'Turkey Ballotine', n: ['Thigh rolled around pork, chestnut and sage, wrapped in our <span>home-cured</span> bacon'] },
@@ -22,14 +22,15 @@ window.MENU = [
       { d: 'Braised Red Cabbage', n: ['Cooked long and slow in port, orange and star anise'] },
       { d: 'Cauliflower and Kale Gratin', n: ['Baked until bubbling beneath a crisp cheese crust'] } ],
     served: 'turkey gravy, and cranberry sauce presented by Sue and Simon',
-    drinks: { lists: [['Grande Arche, Saint-Émilion Grand Cru 2020', 'Montepulciano d’Abruzzo'], ['White Wine', 'Bass on Tap']] } },
+    drinks: { lists: [['Grande Arche, Saint-Émilion Grand Cru 2020', 'Montepulciano d’Abruzzo'], ['Dominic Hentall Saint-Véran 2020', 'Bass on Tap']] } },
   { k: 'finish', t: 'To Finish', items: [
       { d: 'Homemade Baked Alaska', n: ['Our own clementine sorbet, <span>vanilla ice cream</span> and Christmas spice ice cream', 'Set on gingerbread beneath a cloud of torched meringue'] },
       { d: 'Christmas Pudding', by: 'Andy' },
       { d: 'Mince Pies', by: 'Eileen' } ],
-    served: 'cream, brandy cream and custard' },
+    served: 'cream, brandy cream and custard',
+    drinks: { items: [{ d: 'Quevedo Rosé Port', n: 'Served chilled' }] } },
   { k: 'digestif', t: 'Digestif', items: [],
-    drinks: { items: ['Port', 'Baileys', 'Brandy', 'Tea and Coffee'] } },
+    drinks: { lists: [['Dow’s Finest Reserve Port', 'Baileys'], ['Brandy', 'Tea and Coffee']] } },
   { k: 'later', t: 'Later On', items: [
       { d: 'Warm Gammon', by: 'Sue and Simon' },
       { d: 'Warm Bread' },
@@ -39,7 +40,7 @@ window.MENU = [
       { d: 'Mince Pies', by: 'Eileen' } ],
     drinks: { t: 'The Bar is Open', lists: [
       ['Champagne', 'Sparkling Wine', 'Red and White Wine', 'Port'],
-      ['Guinness Nitro Surge', 'Lost Lager', 'Bass on Tap', 'A Selection of Soft Drinks'],
+      ['Guinness Nitro Surge', 'Lost Lager', 'Carling 4 Kids', 'Bass on Tap', 'A Selection of Soft Drinks'],
       ['Gin and Tonic', 'Rum and Coke', 'A Selection of Whiskies', 'A Selection of Liqueurs']] } }
 ];
 window.menuCourse = function (c) {
