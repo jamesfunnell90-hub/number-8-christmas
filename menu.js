@@ -2,7 +2,7 @@
    d = dish, by = who is presenting it, n = the lines underneath, served = the closing line of a course.
    crackers = draw a little green and gold cracker either side of the dish name.
    drinks = the drinks, set quietly in gold so the food leads: t = its title, top = show it above the food. Add new beers to the middle list in Later On.
-   The names of the red and white wines are still to come from James. */
+   The name of the white wine is still to come from James. */
 window.MENU = [
   { k: 'canapes', t: 'Canapes',
     drinks: { top: 1, items: [{ d: 'A Welcome Glass of Bollinger', n: 'Special Cuvée champagne, poured ice cold' }] },
@@ -22,7 +22,7 @@ window.MENU = [
       { d: 'Braised Red Cabbage', n: ['Cooked long and slow in port, orange and star anise'] },
       { d: 'Cauliflower and Kale Gratin', n: ['Baked until bubbling beneath a crisp cheese crust'] } ],
     served: 'turkey gravy, and cranberry sauce presented by Sue and Simon',
-    drinks: { items: ['Red and White Wine', 'Bass on Tap'] } },
+    drinks: { lists: [['Grande Arche, Saint-Émilion Grand Cru 2020', 'Montepulciano d’Abruzzo'], ['White Wine', 'Bass on Tap']] } },
   { k: 'finish', t: 'To Finish', items: [
       { d: 'Homemade Baked Alaska', n: ['Our own clementine sorbet, <span>vanilla ice cream</span> and Christmas spice ice cream', 'Set on gingerbread beneath a cloud of torched meringue'] },
       { d: 'Christmas Pudding', by: 'Andy' },
